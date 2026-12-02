@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vmupload – Personal Google API Tools</title>
+<meta name="description" content="vmupload is a collection of personal utilities maintained by an individual developer for private use.">
+<style>
+  :root {
+    --bg: #fffdf9;
+    --ink: #292724;
+    --muted: #77726a;
+    --accent: #155d8a;
+    --accent-dark: #0b3f61;
+    --line: #e2ddd2;
+    --panel: #f5f1e8;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', sans-serif;
+    line-height: 1.7;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: rgba(21, 93, 138, 0.35);
+    text-underline-offset: 0.16em;
+  }
+
+  a:hover { color: var(--accent-dark); text-decoration-color: currentColor; }
+
+  .banner {
+    display: flex;
+    gap: 1.15rem;
+    align-items: center;
+    padding: 1.6rem 1.75rem;
+    margin-bottom: 2.4rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+  }
+
+  .mark {
+    flex: 0 0 auto;
+    width: 3.1rem;
+    height: 3.1rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #fff;
+    background: var(--accent);
+    border-radius: 4px;
+  }
+
+  .banner h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+
+  .banner p {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  h2 {
+    margin: 2.2rem 0 0.8rem;
+    padding-bottom: 0.35rem;
+    font-size: 1.25rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  p { margin: 0.9rem 0; }
+
+  ul {
+    margin: 0.9rem 0;
+    padding-left: 1.25rem;
+  }
+
+  li { margin: 0.35rem 0; }
+
+  .callout {
+    margin: 1.4rem 0;
+    padding: 1rem 1.25rem;
+    font-size: 0.97rem;
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .callout p { margin: 0.35rem 0; }
+
+  .facts {
+    width: 100%;
+    margin: 1.1rem 0;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  .facts th,
+  .facts td {
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid var(--line);
+  }
+
+  .facts th {
+    width: 11rem;
+    font-weight: 600;
+    color: var(--muted);
+    background: var(--panel);
+    white-space: nowrap;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 1.1rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--accent); }
+
+  @media (max-width: 620px) {
+    .banner { flex-direction: column; align-items: flex-start; padding: 1.35rem 1.4rem; }
+    .banner h1 { font-size: 1.35rem; }
+    .facts th { width: auto; white-space: normal; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <header class="banner">
+      <div class="mark" aria-hidden="true">vm</div>
+      <div>
+        <h1>vmupload – Personal Google API Tools</h1>
+        <p>Personal utilities, private use · <span class="pill">Not a commercial service</span></p>
+      </div>
+    </header>
+
+    <h2>About This Application</h2>
+
+    <p><strong>vmupload</strong> is a collection of personal utilities developed and maintained by an individual developer for private use.</p>
+
+    <p>The application integrates with selected Google APIs to help the developer access and manage their own Google account data through authorized Google services.</p>
+
+    <p>This application is designed exclusively for personal use. It is not a commercial service, does not offer public account registration, and is not intended for distribution to third-party users.</p>
+
+    <h2>Application Functionality</h2>
+
+    <p>Depending on the enabled integrations, the application may provide the following capabilities:</p>
+
+    <ul>
+      <li>Connect to Google services using Google's OAuth 2.0 authorization mechanism.</li>
+      <li>Access Google account data explicitly authorized by the account owner.</li>
+      <li>Perform API operations initiated by the developer.</li>
+      <li>Process and manage authorized data for personal productivity and automation purposes.</li>
+    </ul>
+
+    <p>Only the Google APIs and permissions required for the enabled functionality are requested.</p>
+
+    <h2>Google API Data Usage</h2>
+
+    <p>This application accesses Google user data only after the account owner explicitly grants OAuth authorization.</p>
+
+    <p>Google user data is used solely to provide the functionality requested by the developer.</p>
+
+    <div class="callout">
+      <p>The application does not sell Google user data, use it for advertising, or use it to train generalized artificial intelligence or machine learning models.</p>
+      <p>Google user data is not shared with unrelated third parties.</p>
+    </div>
+
+    <p>For more information, please read our <a href="https://blog.emps.bid/gcp/privacy/">Privacy Policy</a>.</p>
+
+    <h2>Developer Information</h2>
+
+    <table class="facts">
+      <tr>
+        <th scope="row">Application Name</th>
+        <td>vmupload</td>
+      </tr>
+      <tr>
+        <th scope="row">Developer</th>
+        <td>emps</td>
+      </tr>
+      <tr>
+        <th scope="row">Website</th>
+        <td><a href="https://blog.emps.bid/">https://blog.emps.bid/</a></td>
+      </tr>
+      <tr>
+        <th scope="row">Contact Email</th>
+        <td><a href="mailto:l.ioogezhao+bl@gmail.com">l.ioogezhao+bl@gmail.com</a></td>
+      </tr>
+    </table>
+
+    <h2>Privacy</h2>
+
+    <p>Your privacy and data security are important.</p>
+
+    <p>This application follows Google's API Services User Data Policy and the applicable Limited Use requirements.</p>
+
+    <p>Read our full <a href="https://blog.emps.bid/gcp/privacy/">Privacy Policy</a>.</p>
+
+    <footer>
+      <a href="https://blog.emps.bid/about/">About</a> · <a href="https://blog.emps.bid/gcp/privacy/">Privacy Policy</a> · <a href="https://blog.emps.bid/gcp/terms/">Terms of Service</a>
+    </footer>
+
+  </div>
+</body>
+</html>
