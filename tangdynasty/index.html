@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>唐朝帝王纪年与四十七位历史名人图谱</title>
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --bg-panel: #f4f5f7;
+      --bg-card: #ffffff;
+      --bg-band-alt: #f7f8fa;
+      --border-light: #e4e7ec;
+      --border-dashed: #dcdfe4;
+      --text-primary: #1f2328;
+      --text-secondary: #5f6368;
+      --text-muted: #80868b;
+
+      /* 参考图核心配色 */
+      --pill-active-bg: #e8f0fe;
+      --pill-active-border: #669df6;
+      --pill-active-text: #1a56db;
+
+      --bar-poet: #4f83f8;
+      --bar-poet-hover: #3b71ec;
+      --bar-statesman: #9e7f25;
+      --bar-statesman-hover: #8a6d1c;
+      --bar-scholar: #4c925b;
+      --bar-scholar-hover: #3d7d4b;
+
+      --milestone-red: #cf3a30;
+      --milestone-border: #e68a83;
+      --milestone-bg: #ffffff;
+
+      --survivor-bg: #fef7e0;
+      --survivor-border: #e6c66d;
+      --survivor-text: #8c6200;
+
+      --scroll-track: #f1f3f6;
+      --scroll-thumb: #c8d2e0;
+      --scroll-thumb-hover: #96aed0;
+
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-pill: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* 全局与横向滚动条统一风格 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-radius: var(--radius-pill);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--scroll-track);
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 24px 20px 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* 顶部标题区：极简浅色卡片 */
+    .header-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      padding: 4px 4px 18px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-title h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .header-title p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      background: var(--bg-panel);
+      border-radius: var(--radius-pill);
+      padding: 4px 11px;
+    }
+
+    .legend-swatch {
+      width: 14px;
+      height: 9px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* 控制栏：仿参考图浅灰圆角面板 + 蓝框胶囊按钮 */
+    .controls-panel {
+      background: var(--bg-panel);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-right: 4px;
+      min-width: 60px;
+    }
+
+    .filter-pill {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .filter-pill:hover {
+      background: #e8eaed;
+    }
+
+    .filter-pill.active {
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-border);
+      font-weight: 600;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      background: #ffffff;
+      border: 1px solid #d2d7df;
+      border-radius: var(--radius-pill);
+      color: var(--text-primary);
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      width: 230px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--pill-active-border);
+      box-shadow: 0 0 0 3px rgba(102, 157, 246, 0.2);
+    }
+
+    /* 主交互视图布局 */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1080px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-shell {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 18px 14px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+    }
+
+    .chart-shell::-webkit-scrollbar {
+      height: 9px;
+    }
+
+    .chart-shell::-webkit-scrollbar-track {
+      background: var(--scroll-track);
+      border-radius: var(--radius-pill);
+      margin: 0 12px;
+    }
+
+    .chart-shell::-webkit-scrollbar-thumb {
+      background: var(--scroll-thumb);
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--scroll-track);
+    }
+
+    .chart-shell::-webkit-scrollbar-thumb:hover {
+      background: var(--scroll-thumb-hover);
+    }
+
+    .chart-inner {
+      min-width: 980px;
+      position: relative;
+      padding-bottom: 6px;
+    }
+
+    /* 顶部帝王纪年横轴 */
+    .emperor-header {
+      display: flex;
+      align-items: stretch;
+      margin-left: 112px;
+      margin-right: 108px;
+      height: 46px;
+      position: relative;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #f8f9fa;
+      margin-bottom: 10px;
+    }
+
+    .emperor-seg {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-right: 1px solid var(--border-light);
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+      padding: 2px 2px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .emperor-seg.even {
+      background: #ffffff;
+    }
+
+    .emperor-seg.odd {
+      background: #f4f6f9;
+    }
+
+    .emperor-seg.wuzhou {
+      background: #fdf6e2;
+    }
+
+    .emperor-seg.five-dynasties {
+      background: #eff1f4;
+    }
+
+    .emperor-seg:hover,
+    .emperor-seg.highlighted {
+      background: var(--pill-active-bg);
+      box-shadow: inset 0 -2px 0 var(--pill-active-border);
+      z-index: 5;
+    }
+
+    .emperor-seg-name {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .emperor-seg.highlighted .emperor-seg-name,
+    .emperor-seg:hover .emperor-seg-name {
+      color: var(--pill-active-text);
+    }
+
+    .emperor-seg-year {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* 甘特图主体区域 */
+    .gantt-body {
+      position: relative;
+      padding-top: 26px;
+      padding-bottom: 6px;
+    }
+
+    .bg-grid-layer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 112px;
+      right: 108px;
+      pointer-events: none;
+    }
+
+    .bg-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-right: 1px dashed var(--border-dashed);
+      transition: background 0.18s ease;
+    }
+
+    .bg-band.alt {
+      background: var(--bg-band-alt);
+    }
+
+    .bg-band.highlighted {
+      background: rgba(79, 131, 248, 0.08);
+    }
+
+    .milestone-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 1.5px dashed var(--milestone-red);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .milestone-tag {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translateX(-50%);
+      background: var(--milestone-bg);
+      border: 1px solid var(--milestone-border);
+      color: var(--milestone-red);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    /* 人物行与胶囊时间条（仿参考图风格） */
+    .figure-row {
+      display: flex;
+      align-items: center;
+      height: 30px;
+      position: relative;
+      z-index: 2;
+      border-radius: 6px;
+      transition: background 0.14s ease;
+    }
+
+    .figure-row:hover {
+      background: rgba(26, 86, 219, 0.04);
+    }
+
+    .figure-label {
+      width: 112px;
+      padding-right: 12px;
+      text-align: right;
+      font-size: 0.84rem;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .figure-row.selected .figure-label,
+    .figure-row:hover .figure-label {
+      color: var(--pill-active-text);
+      font-weight: 600;
+    }
+
+    .figure-track {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      margin-right: 108px;
+    }
+
+    .time-pill {
+      position: absolute;
+      top: 5px;
+      height: 20px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .time-pill.cat-poet {
+      background: var(--bar-poet);
+    }
+
+    .time-pill.cat-statesman {
+      background: var(--bar-statesman);
+    }
+
+    .time-pill.cat-scholar {
+      background: var(--bar-scholar);
+    }
+
+    .time-pill:hover {
+      filter: brightness(0.95);
+      transform: translateY(-0.5px);
+    }
+
+    .figure-row.selected .time-pill {
+      box-shadow: 0 0 0 2px #1f2328;
+      z-index: 6;
+    }
+
+    .time-meta {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.75rem;
+      font-style: italic;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .survivor-tag {
+      font-style: normal;
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0 6px;
+      line-height: 1.5;
+      background: var(--survivor-bg);
+      border: 1px solid var(--survivor-border);
+      color: var(--survivor-text);
+      border-radius: var(--radius-pill);
+    }
+
+    /* 底部年份标尺（仿参考图置于图表下方） */
+    .year-axis {
+      margin-left: 112px;
+      margin-right: 108px;
+      height: 28px;
+      position: relative;
+      border-top: 1px solid var(--border-light);
+      margin-top: 8px;
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--text-secondary);
+    }
+
+    .year-tick {
+      position: absolute;
+      transform: translateX(-50%);
+      top: 7px;
+      white-space: nowrap;
+    }
+
+    /* 右侧详情卡：干净浅色卡片 */
+    .inspector-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      position: sticky;
+      top: 20px;
+      box-shadow: 0 2px 12px rgba(16, 24, 40, 0.04);
+    }
+
+    .inspector-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      margin-bottom: 10px;
+    }
+
+    .inspector-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .inspector-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .inspector-section {
+      margin-bottom: 14px;
+    }
+
+    .inspector-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .inspector-section h4 {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .inspector-section p {
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .reign-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .reign-chip {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-panel);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    /* 下方分阶段历史脉络卡片网格 */
+    .stages-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+      padding-left: 10px;
+      border-left: 3px solid var(--bar-poet);
+    }
+
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 16px;
+    }
+
+    .stage-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .stage-card:hover {
+      border-color: var(--pill-active-border);
+      box-shadow: 0 4px 16px rgba(16, 24, 40, 0.06);
+    }
+
+    .stage-card-time {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--pill-active-text);
+      background: var(--pill-active-bg);
+      border-radius: var(--radius-pill);
+      padding: 2px 10px;
+      margin-bottom: 8px;
+    }
+
+    .stage-card h3 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .stage-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+    }
+
+    .stage-card ul {
+      padding-left: 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .stage-card li {
+      margin-bottom: 4px;
+    }
+
+    .stage-card strong {
+      color: var(--text-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-banner">
+      <div class="header-title">
+        <h1>唐朝帝王纪年与四十七位历史名人图谱</h1>
+        <p>公元618—937年 · 涵盖20位李唐皇帝、武周女皇及7位唐亡后存世的晚唐遗民诗人</p>
+      </div>
+      <div class="legend-group">
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: var(--bar-poet);"></span>
+          诗人词家
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: var(--bar-statesman);"></span>
+          帝王将相
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: var(--bar-scholar);"></span>
+          文化名家
+        </span>
+        <span class="legend-item">
+          <span class="legend-swatch" style="background: var(--survivor-bg); border: 1px solid var(--survivor-border);"></span>
+          唐亡遗民
+        </span>
+      </div>
+    </header>
+
+    <section class="controls-panel">
+      <div class="controls-row">
+        <div class="control-group" id="catControls">
+          <span class="control-label">身份类别</span>
+          <button class="filter-pill active" data-cat="all">全部 (47)</button>
+          <button class="filter-pill" data-cat="诗人">诗人词家 (29)</button>
+          <button class="filter-pill" data-cat="帝王将相">帝王将相 (12)</button>
+          <button class="filter-pill" data-cat="文化名家">文化名家 (6)</button>
+          <button class="filter-pill" data-cat="survivor">唐亡遗民 (7)</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" class="search-input" placeholder="搜索姓名、称号或代表作..." />
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="control-group" id="zoomControls">
+          <span class="control-label">历史阶段</span>
+          <button class="filter-pill active" data-zoom="all">全部阶段 (570–937)</button>
+          <button class="filter-pill" data-zoom="early">初唐 618–712</button>
+          <button class="filter-pill" data-zoom="high">盛唐 712–762</button>
+          <button class="filter-pill" data-zoom="mid">中唐 762–835</button>
+          <button class="filter-pill" data-zoom="late">晚唐与遗民 835–937</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <div class="chart-shell">
+        <div class="chart-inner">
+          <div class="emperor-header" id="emperorHeader"></div>
+          <div class="gantt-body" id="ganttBody">
+            <div class="bg-grid-layer" id="bgGridLayer"></div>
+            <div id="figureRows"></div>
+          </div>
+          <div class="year-axis" id="yearAxis"></div>
+        </div>
+      </div>
+
+      <aside class="inspector-card" id="inspectorCard">
+        <div class="inspector-badge" id="insBadge">点击或悬停任意时间条 / 帝王区间</div>
+        <div class="inspector-title" id="insTitle">杜甫（712—770年）</div>
+        <div class="inspector-sub" id="insSub">诗圣 · 现实主义巅峰（享年59岁）</div>
+        <div class="inspector-section">
+          <h4>代表作品与历史功绩</h4>
+          <p id="insWork">亲历开元盛世与安史之乱，诗作沉郁顿挫，被誉为“诗史”。代表作《春望》《登高》《茅屋为秋风所破歌》及“三吏”“三别”。</p>
+        </div>
+        <div class="inspector-section">
+          <h4>生平跨越帝王与时代</h4>
+          <div class="reign-chips" id="insReigns"></div>
+        </div>
+      </aside>
+    </main>
+
+    <h2 class="stages-heading">唐朝九段帝王世系与文坛脉络总览</h2>
+    <section class="stages-grid" id="stagesGrid"></section>
+  </div>
+
+  <script>
+    const EMPERORS = [
+      { name: "高祖李渊", shortName: "高祖", start: 618, end: 626, era: "武德", stage: "初唐", note: "晋阳起兵建唐，统一全国，颁布《武德律》" },
+      { name: "太宗李世民", shortName: "太宗", start: 626, end: 649, era: "贞观", stage: "初唐", note: "玄武门之变即位，开创“贞观之治”，击灭东突厥" },
+      { name: "高宗李治", shortName: "高宗", start: 649, end: 683, era: "永徽·显庆", stage: "初唐", note: "灭百济、高句丽，版图达于极盛；后期武后参政" },
+      { name: "中宗/睿宗(武后称制)", shortName: "武后称制", start: 683, end: 690, era: "光宅·垂拱", stage: "初唐", note: "李显、李旦先后短暂在位，武则天临朝称制" },
+      { name: "武周·武则天", shortName: "武周", start: 690, end: 705, era: "天授·万岁通天·长安", stage: "初唐", note: "改国号为周，开创殿试与武举，史称“贞观遗风”" },
+      { name: "中宗李显(复位)", shortName: "中宗复位", start: 705, end: 710, era: "神龙·景龙", stage: "初唐", note: "神龙政变复辟李唐，韦后与安乐公主干政" },
+      { name: "睿宗李旦(复位)", shortName: "睿宗复位", start: 710, end: 712, era: "景云·太极", stage: "初唐", note: "景云之治，随后禅位于太子李隆基" },
+      { name: "玄宗李隆基", shortName: "玄宗", start: 712, end: 756, era: "开元·天宝", stage: "盛唐", note: "前期“开元盛世”达帝国巅峰；755年“安史之乱”爆发" },
+      { name: "肃宗李亨", shortName: "肃宗", start: 756, end: 762, era: "至德·乾元", stage: "盛唐", note: "灵武即位指挥平叛，重用郭子仪收复长安、洛阳两京" },
+      { name: "代宗李豫", shortName: "代宗", start: 762, end: 779, era: "广德·大历", stage: "中唐", note: "763年平定安史之乱，封降将为节度使，河北三镇割据形成" },
+      { name: "德宗李适", shortName: "德宗", start: 779, end: 805, era: "建中·贞元", stage: "中唐", note: "推行“两税法”改革赋税，遭遇泾原兵变与奉天之难" },
+      { name: "顺宗李诵", shortName: "顺宗", start: 805, end: 805.7, era: "永贞", stage: "中唐", note: "在位仅八个月，任用王叔文、柳宗元推行“永贞革新”" },
+      { name: "宪宗李纯", shortName: "宪宗", start: 805.7, end: 820, era: "元和", stage: "中唐", note: "平定淮西吴元济等割据藩镇，史称“元和中兴”" },
+      { name: "穆宗李恒", shortName: "穆宗", start: 820, end: 824, era: "长庆", stage: "中唐", note: "河朔三镇再叛，牛李党争全面公开化" },
+      { name: "敬宗李湛", shortName: "敬宗", start: 824, end: 827, era: "宝历", stage: "中唐", note: "沉迷击鞠游猎，被宦官刘克明所弑" },
+      { name: "文宗李昂", shortName: "文宗", start: 827, end: 840, era: "大和·开成", stage: "中晚唐", note: "835年“甘露之变”失败，宦官彻底掌控皇权" },
+      { name: "武宗李炎", shortName: "武宗", start: 840, end: 846, era: "会昌", stage: "晚唐与五代", note: "任用李德裕削平泽潞藩镇、破回鹘，史称“会昌中兴”" },
+      { name: "宣宗李忱", shortName: "宣宗", start: 846, end: 859, era: "大中", stage: "晚唐与五代", note: "勤政爱民、收复河湟故地，史称“大中之治”“小太宗”" },
+      { name: "懿宗李漼", shortName: "懿宗", start: 859, end: 873, era: "咸通", stage: "晚唐与五代", note: "骄奢淫逸，南诏屡犯、庞勋起义爆发" },
+      { name: "僖宗李儇", shortName: "僖宗", start: 873, end: 888, era: "乾符·广明", stage: "晚唐与五代", note: "875年黄巢起义爆发，两度逃离长安" },
+      { name: "昭宗李晔", shortName: "昭宗", start: 888, end: 904, era: "龙纪·天复", stage: "晚唐与五代", note: "谋诛宦官反遭朱温挟持迁都洛阳，终被弑杀" },
+      { name: "哀帝李柷", shortName: "哀帝", start: 904, end: 907, era: "天祐", stage: "晚唐与五代", note: "傀儡末帝，907年禅位于朱温，唐朝正式灭亡" },
+      { name: "五代十国时期", shortName: "五代十国", start: 907, end: 940, era: "开平·天福", stage: "晚唐与五代", note: "907年唐亡后进入后梁、后唐、后晋及前蜀、吴越、闽国等割据时代" }
+    ];
+
+    const FIGURES = [
+      { name: "李靖", category: "帝王将相", stage: "初唐", birth: 571, death: 649, title: "军神 · 卫国公", masterpiece: "灭东突厥、平吐谷浑，相传著有《李卫公问对》，位列凌烟阁二十四功臣。" },
+      { name: "房玄龄", category: "帝王将相", stage: "初唐", birth: 579, death: 648, title: "贞观贤相（房谋杜断）", masterpiece: "辅佐唐太宗二十余年，统筹朝政典章制度，贞观之治核心缔造者。" },
+      { name: "魏征", category: "帝王将相", stage: "初唐", birth: 580, death: 643, title: "贞观谏臣", masterpiece: "犯颜直谏两百余事，太宗喻为“人镜”，著有《谏太宗十思疏》。" },
+      { name: "唐太宗李世民", category: "帝王将相", stage: "初唐", birth: 598, death: 649, title: "贞观之治开创者", masterpiece: "确立三省六部与科举制，虚怀纳谏，奠定大唐盛世格局。" },
+      { name: "玄奘", category: "文化名家", stage: "初唐", birth: 602, death: 664, title: "译经家与旅行家", masterpiece: "贞观年间西行天竺取经，主持译经并口述《大唐西域记》。" },
+      { name: "骆宾王", category: "诗人", stage: "初唐", birth: 619, death: 684, title: "初唐四杰之一", masterpiece: "七岁作《咏鹅》，《代李敬业传檄天下文》文采斐然、名动天下。" },
+      { name: "武则天", category: "帝王将相", stage: "初唐", birth: 624, death: 705, title: "中国唯一正统女皇", masterpiece: "经历太宗、高宗两朝并称帝十五年，创殿试武举，史称“贞观遗风”。" },
+      { name: "狄仁杰", category: "帝王将相", stage: "初唐", birth: 630, death: 700, title: "武周名相（梁国公）", masterpiece: "刚正廉明、举贤荐能（荐张柬之等），促成李唐江山复辟。" },
+      { name: "卢照邻", category: "诗人", stage: "初唐", birth: 636, death: 689, title: "初唐四杰之一", masterpiece: "擅七言歌行，《长安古意》铺陈帝都气象，开启盛唐先声。" },
+      { name: "王勃", category: "诗人", stage: "初唐", birth: 650, death: 676, title: "初唐四杰之首", masterpiece: "破除六朝宫体靡丽诗风，《滕王阁序》《送杜少府之任蜀州》传诵千古。" },
+      { name: "姚崇", category: "帝王将相", stage: "盛唐", birth: 650, death: 721, title: "开元救时宰相", masterpiece: "向唐玄宗献“十事要说”，整顿吏治、抑制权贵，开启开元盛世。" },
+      { name: "贺知章", category: "诗人", stage: "初唐", birth: 659, death: 744, title: "诗狂（吴中四士）", masterpiece: "跨初唐至盛唐，作《咏柳》《回乡偶书》，慧眼赏识李白为“谪仙人”。" },
+      { name: "陈子昂", category: "诗人", stage: "初唐", birth: 661, death: 702, title: "唐诗革新先驱", masterpiece: "倡导“汉魏风骨”，《登幽州台歌》“前不见古人，后不见来者”振聋发聩。" },
+      { name: "张九龄", category: "帝王将相", stage: "盛唐", birth: 678, death: 740, title: "开元最后一位贤相", masterpiece: "力谏防备安禄山，诗作《望月怀远》“海上生明月，天涯共此时”清雅绝伦。" },
+      { name: "吴道子", category: "文化名家", stage: "盛唐", birth: 680, death: 759, title: "画圣", masterpiece: "创“吴带当风”人物画法，代表作《送子天王图》，被尊为百代画圣。" },
+      { name: "孟浩然", category: "诗人", stage: "盛唐", birth: 689, death: 740, title: "山水田园派先驱", masterpiece: "隐居襄阳鹿门山，《春晓》《过故人庄》冲淡自然、韵味悠长。" },
+      { name: "郭子仪", category: "帝王将相", stage: "盛唐", birth: 697, death: 781, title: "中兴名将（汾阳王）", masterpiece: "历经武周至德宗朝，平定安史之乱、单骑退回纥，再造唐室。" },
+      { name: "王昌龄", category: "诗人", stage: "盛唐", birth: 698, death: 757, title: "七绝圣手（诗家夫子）", masterpiece: "边塞与闺怨并绝，《出塞》《从军行》《芙蓉楼送辛渐》气势雄浑。" },
+      { name: "王维", category: "诗人", stage: "盛唐", birth: 701, death: 761, title: "诗佛（山水田园派）", masterpiece: "盛唐开元天宝代表诗人，“诗中有画”，作《山居秋暝》《使至塞上》。" },
+      { name: "李白", category: "诗人", stage: "盛唐", birth: 701, death: 762, title: "诗仙（浪漫主义巅峰）", masterpiece: "曾供奉玄宗翰林，豪迈飘逸，代表作《将进酒》《蜀道难》《早发白帝城》。" },
+      { name: "高适", category: "诗人", stage: "盛唐", birth: 704, death: 765, title: "边塞诗派领袖", masterpiece: "盛唐边塞诗人中唯一因军功封侯者，兼擅诗才与将略，代表作《燕歌行》《别董大》。" },
+      { name: "颜真卿", category: "文化名家", stage: "盛唐", birth: 709, death: 785, title: "楷书大家与忠烈名臣", masterpiece: "历仕玄宗至德宗四朝，作天下第二行书《祭侄文稿》，宣慰叛藩大义殉国。" },
+      { name: "杜甫", category: "诗人", stage: "盛唐", birth: 712, death: 770, title: "诗圣（现实主义巅峰）", masterpiece: "历经玄宗、肃宗、代宗三朝，沉郁顿挫，《春望》《登高》、“三吏”“三别”。" },
+      { name: "岑参", category: "诗人", stage: "盛唐", birth: 715, death: 770, title: "边塞诗派代表", masterpiece: "两次出塞任职安西、北庭幕府，奇丽豪迈，作《白雪歌送武判官归京》。" },
+      { name: "张继", category: "诗人", stage: "中唐", birth: 715, death: 779, title: "纪行名篇作者", masterpiece: "安史之乱南下姑苏，夜泊寒山寺写就千古绝唱《枫桥夜泊》。" },
+      { name: "韦应物", category: "诗人", stage: "中唐", birth: 737, death: 791, title: "中唐山水田园派", masterpiece: "承陶渊明、王维余绪，高雅闲淡，代表作《滁州西涧》“野渡无人舟自横”。" },
+      { name: "孟郊", category: "诗人", stage: "中唐", birth: 751, death: 814, title: "诗囚（苦吟派代表）", masterpiece: "与贾岛并称“郊寒岛瘦”，作《游子吟》《登科后》“春风得意马蹄疾”。" },
+      { name: "裴度", category: "帝王将相", stage: "中唐", birth: 765, death: 839, title: "元和中兴名相", masterpiece: "亲赴前线督师平定淮西吴元济，促成唐宪宗“元和中兴”。" },
+      { name: "韩愈", category: "文化名家", stage: "中唐", birth: 768, death: 824, title: "古文运动领袖", masterpiece: "历经代宗至敬宗六朝（卒于824年底敬宗即位后），唐宋八大家之首，倡导“文以载道”，作《师说》《马说》。" },
+      { name: "白居易", category: "诗人", stage: "中唐", birth: 772, death: 846, title: "诗魔（新乐府运动）", masterpiece: "历经代宗至宣宗九朝（卒于846年秋宣宗即位后），主张“文章合为时而著”，作《长恨歌》《琵琶行》《卖炭翁》。" },
+      { name: "刘禹锡", category: "诗人", stage: "中唐", birth: 772, death: 842, title: "诗豪", masterpiece: "参与顺宗永贞革新被贬二十三年仍豪迈不屈，作《陋室铭》《乌衣巷》《竹枝词》。" },
+      { name: "柳宗元", category: "文化名家", stage: "中唐", birth: 773, death: 819, title: "古文运动双璧之一", masterpiece: "永贞革新核心人物，宪宗元和年间贬居永州作《永州八记》（《小石潭记》）与《江雪》。" },
+      { name: "柳公权", category: "文化名家", stage: "中唐", birth: 778, death: 865, title: "楷书四大家之一", masterpiece: "与颜真卿并称“颜筋柳骨”，谏穆宗“心正则笔正”，代表作《玄秘塔碑》。" },
+      { name: "元稹", category: "诗人", stage: "中唐", birth: 779, death: 831, title: "新乐府双璧（元白）", masterpiece: "与白居易并称“元白”，作《离思》“曾经沧海难为水”与《遣悲怀》。" },
+      { name: "李德裕", category: "帝王将相", stage: "晚唐与五代", birth: 787, death: 850, title: "会昌中兴名相", masterpiece: "辅佐武宗削平泽潞藩镇、击破回鹘，牛李党争中“李党”领袖。" },
+      { name: "李贺", category: "诗人", stage: "中唐", birth: 790, death: 816, title: "诗鬼（奇险诗风）", masterpiece: "活跃于宪宗元和年间，想象奇诡瑰丽，代表作《雁门太守行》《李凭箜篌引》。" },
+      { name: "杜牧", category: "诗人", stage: "晚唐与五代", birth: 803, death: 852, title: "小杜（咏史怀古大家）", masterpiece: "历经德宗至宣宗八朝，俊爽深沉，代表作《阿房宫赋》《泊秦淮》《江南春》。" },
+      { name: "温庭筠", category: "诗人", stage: "晚唐与五代", birth: 812, death: 866, title: "花间词派鼻祖", masterpiece: "推动古典文学重心由诗向词过渡，代表作《商山早行》与《菩萨蛮》词。" },
+      { name: "李商隐", category: "诗人", stage: "晚唐与五代", birth: 813, death: 858, title: "朦胧深邃诗风代表", masterpiece: "历经宪宗至宣宗六朝，深陷牛李党争夹缝，代表作《锦瑟》《无题》《夜雨寄北》。" },
+      { name: "黄巢", category: "帝王将相", stage: "晚唐与五代", birth: 820, death: 884, title: "晚唐农民起义领袖", masterpiece: "率军转战南北攻破长安，动摇唐廷根基，传世诗作《不第后赋菊》。" },
+      { name: "贯休", category: "诗人", stage: "晚唐与五代", birth: 832, death: 912, title: "禅月大师 · 唐亡遗民（唐亡后存世5年）", masterpiece: "诗僧兼画僧，唐亡后入前蜀受王建礼遇，作《献钱尚父》“满堂花醉三千客，一剑霜寒十四州”。" },
+      { name: "罗隐", category: "诗人", stage: "晚唐与五代", birth: 833, death: 909, title: "晚唐讽刺大家 · 唐亡遗民（唐亡后存世2年）", masterpiece: "拒朱温高官征召，终老吴越国钱镠幕府，作《自遣》“今朝有酒今朝醉”与《蜂》。" },
+      { name: "韦庄", category: "诗人", stage: "晚唐与五代", birth: 836, death: 910, title: "花间词大家 · 唐亡遗民（唐亡后存世3年）", masterpiece: "作长篇叙事诗《秦妇吟》，唐亡后入蜀辅佐王建建立前蜀并官至宰相。" },
+      { name: "司空图", category: "诗人", stage: "晚唐与五代", birth: 837, death: 908, title: "诗论大家 · 绝食殉唐遗民（唐亡后存世1年）", masterpiece: "隐居王官谷著《二十四诗品》，908年闻唐哀帝被朱温鸩杀后悲愤绝食殉国。" },
+      { name: "韩偓", category: "诗人", stage: "晚唐与五代", birth: 842, death: 923, title: "香奁体开创者 · 唐亡遗民（唐亡后存世16年）", masterpiece: "昭宗朝翰林学士承旨，拒仕后梁南逃闽国，终生在诗中沿用唐朝旧年号“天祐”。" },
+      { name: "郑谷", category: "诗人", stage: "晚唐与五代", birth: 851, death: 910, title: "郑鹧鸪 · 唐亡遗民（唐亡后存世3年）", masterpiece: "唐亡后辞官归隐江西宜春故里，不仕新朝、布衣终老，代表作《鹧鸪》《淮上与友人别》。" },
+      { name: "齐己", category: "诗人", stage: "晚唐与五代", birth: 863, death: 937, title: "晚唐三大诗僧 · 唐亡遗民（唐亡后存世30年）", masterpiece: "活至937年后晋时期，入荆南任僧正，将晚唐苦吟诗风带入五代，作《早梅》。" }
+    ];
+
+    const STAGES_SUMMARY = [
+      {
+        time: "618—649年 · 初唐",
+        title: "高祖李渊、太宗李世民（武德 · 贞观）",
+        desc: "晋阳起兵建唐，经玄武门之变后开启“贞观之治”，确立三省六部制与科举取士，灭东突厥、平吐谷浑。",
+        bullets: [
+          "<strong>帝王将相：</strong>唐太宗李世民、军神李靖、贤相房玄龄与杜如晦、谏臣魏征。",
+          "<strong>文化与诗坛：</strong>高僧玄奘西行取经并口述《大唐西域记》；楷书大家欧阳询、褚遂良；画家阎立本（《步辇图》）。"
+        ]
+      },
+      {
+        time: "649—712年 · 初唐",
+        title: "高宗李治、武周武则天、中宗与睿宗（永徽 · 天授 · 景云）",
+        desc: "高宗朝灭百济与高句丽，版图达于极盛；武则天改国号为周（690—705年），创殿试与武举，史称“贞观遗风”。",
+        bullets: [
+          "<strong>帝王将相：</strong>女皇武则天、名相狄仁杰、张柬之。",
+          "<strong>诗坛革新：</strong>“初唐四杰”（王勃、杨炯、卢照邻、骆宾王）；陈子昂倡“汉魏风骨”；张若虚《春江花月夜》、贺知章。"
+        ]
+      },
+      {
+        time: "712—756年 · 盛唐",
+        title: "玄宗李隆基（开元 · 天宝）",
+        desc: "前期励精图治开创“开元盛世”，国力与文化登峰造极；755年“安史之乱”爆发，玄宗奔蜀，盛世戛然而止。",
+        bullets: [
+          "<strong>名臣与艺术：</strong>贤相姚崇、宋璟、张九龄；“画圣”吴道子、“草圣”张旭。",
+          "<strong>盛唐诗坛巅峰：</strong>“诗仙”李白、“诗圣”杜甫、“诗佛”王维、孟浩然；边塞诗派高适、岑参、王昌龄。"
+        ]
+      },
+      {
+        time: "756—762年 · 盛唐",
+        title: "肃宗李亨（至德 · 乾元 · 上元）",
+        desc: "马嵬驿兵变后肃宗灵武即位指挥平叛，757年收复长安、洛阳两京；诗人与忠臣在国破家亡的剧痛中留下千古名篇。",
+        bullets: [
+          "<strong>中兴将相：</strong>平叛元帅郭子仪、李光弼；忠烈名臣兼楷书大家颜真卿（悲愤作《祭侄文稿》）。",
+          "<strong>诗坛纪实：</strong>杜甫作《春望》与“三吏”“三别”；李白遇赦作《早发白帝城》；张继写下《枫桥夜泊》。"
+        ]
+      },
+      {
+        time: "762—779年 · 中唐",
+        title: "代宗李豫（广德 · 永泰 · 大历）",
+        desc: "763年彻底平定安史之乱，但封安史降将为节度使，河北三镇割据正式形成；朝廷转向休养生息。",
+        bullets: [
+          "<strong>名臣与书家：</strong>郭子仪（单骑退回纥）、理财家刘晏（改革漕运与盐法）；狂草大家怀素（《自叙帖》）。",
+          "<strong>诗坛转折：</strong>杜甫漂泊蜀中与湘江，写出《登高》；韦应物（《滁州西涧》）承续山水田园诗风。"
+        ]
+      },
+      {
+        time: "779—805年 · 中唐",
+        title: "德宗李适、顺宗李诵（建中 · 贞元 · 永贞）",
+        desc: "德宗推行“两税法”改革赋税；805年顺宗在位仅八个月，任用王叔文推行“永贞革新”失败，核心成员被贬为“二王八司马”。",
+        bullets: [
+          "<strong>名臣与忠烈：</strong>名相陆贽、名将李晟；颜真卿宣慰叛藩李希烈大义殉国。",
+          "<strong>古文运动发轫：</strong>韩愈与柳宗元倡导“文以载道”；永贞革新失败后柳宗元贬永州、刘禹锡贬朗州；孟郊写《游子吟》。"
+        ]
+      },
+      {
+        time: "805—827年 · 中唐",
+        title: "宪宗李纯、穆宗李恒、敬宗李湛（元和 · 长庆 · 宝历）",
+        desc: "宪宗平定淮西吴元济等割据藩镇，史称“元和中兴”；穆宗朝河朔三镇再叛，“牛李党争”全面公开化。",
+        bullets: [
+          "<strong>名臣与书家：</strong>平淮西名相裴度、名将李愬；楷书大家柳公权（“颜筋柳骨”，谏穆宗“心正则笔正”）。",
+          "<strong>中唐诗文全盛：</strong>白居易与元稹领衔“新乐府运动”；柳宗元在永州作《永州八记》（809—812年）；韩愈、孟郊、李贺开创奇险诗风；刘禹锡作《陋室铭》。"
+        ]
+      },
+      {
+        time: "827—859年 · 中晚唐之交与晚唐",
+        title: "文宗李昂、武宗李炎、宣宗李忱（大和 · 会昌 · 大中）",
+        desc: "835年“甘露之变”失败后宦官把持朝政，唐朝步入晚唐；武宗任用李德裕开创“会昌中兴”；宣宗勤政爱民，史称“大中之治”。",
+        bullets: [
+          "<strong>晚唐名相：</strong>李德裕（晚唐第一名相，平定泽潞藩镇）。",
+          "<strong>晚唐双璧与词兴：</strong>“小李杜”李商隐与杜牧；温庭筠开创“花间词派”，文学重心由诗向词过渡。"
+        ]
+      },
+      {
+        time: "859—937年 · 晚唐至五代",
+        title: "懿宗、僖宗、昭宗、哀帝及唐亡后遗民（咸通 · 天祐 · 五代十国）",
+        desc: "875年黄巢起义动摇国本；907年朱温篡唐建立后梁，唐朝灭亡，历史步入五代十国分裂时期。",
+        bullets: [
+          "<strong>殉唐与守节遗民：</strong>司空图闻哀帝遇弑后绝食殉国；韩偓南逃闽国终生沿用唐朝年号；郑谷归隐故里布衣终老。",
+          "<strong>幕府与方外流寓：</strong>韦庄辅佐王建建前蜀并任宰相；罗隐终老吴越幕府；诗僧贯休入前蜀，齐己活至937年后晋时期。"
+        ]
+      }
+    ];
+
+    const ZOOM_RANGES = {
+      all: [570, 940],
+      early: [615, 715],
+      high: [710, 765],
+      mid: [760, 838],
+      late: [835, 940]
+    };
+
+    let state = {
+      zoom: "all",
+      category: "all",
+      query: "",
+      selectedFigure: "杜甫"
+    };
+
+    const emperorHeader = document.getElementById("emperorHeader");
+    const yearAxis = document.getElementById("yearAxis");
+    const bgGridLayer = document.getElementById("bgGridLayer");
+    const figureRows = document.getElementById("figureRows");
+    const stagesGrid = document.getElementById("stagesGrid");
+
+    function pct(year, minY, maxY) {
+      return ((year - minY) / (maxY - minY)) * 100;
+    }
+
+    function getOverlappingEmperors(birth, death) {
+      return EMPERORS.filter(e => Math.max(birth, e.start) < Math.min(death, e.end));
+    }
+
+    function updateInspectorFigure(fig) {
+      state.selectedFigure = fig.name;
+      const isSurvivor = fig.death > 907;
+      document.getElementById("insBadge").textContent = `${fig.stage} · ${fig.category}${isSurvivor ? " · 唐亡遗民" : ""}`;
+      document.getElementById("insTitle").textContent = `${fig.name}（${fig.birth}—${fig.death}年）`;
+      document.getElementById("insSub").textContent = `${fig.title}（享年${fig.death - fig.birth + 1}岁）`;
+      document.getElementById("insWork").textContent = fig.masterpiece;
+
+      const overlaps = getOverlappingEmperors(fig.birth, fig.death);
+      const chipsEl = document.getElementById("insReigns");
+      chipsEl.innerHTML = overlaps.map(e => `<span class="reign-chip">${e.name} (${Math.floor(e.start)}–${Math.floor(e.end)})</span>`).join("");
+
+      highlightEmperorBands(overlaps.map(e => e.name));
+      document.querySelectorAll(".figure-row").forEach(row => {
+        row.classList.toggle("selected", row.dataset.name === fig.name);
+      });
+    }
+
+    function updateInspectorEmperor(emp) {
+      document.getElementById("insBadge").textContent = `${emp.stage} · 帝王与时代纪年`;
+      document.getElementById("insTitle").textContent = `${emp.name}（${Math.floor(emp.start)}—${Math.floor(emp.end)}年）`;
+      document.getElementById("insSub").textContent = `代表年号：${emp.era}`;
+      document.getElementById("insWork").textContent = emp.note;
+
+      const activeFigs = FIGURES.filter(f => Math.max(f.birth, emp.start) < Math.min(f.death, emp.end));
+      const chipsEl = document.getElementById("insReigns");
+      chipsEl.innerHTML = activeFigs.length
+        ? activeFigs.map(f => `<span class="reign-chip">${f.name}</span>`).join("")
+        : `<span class="reign-chip">暂无录入人物</span>`;
+
+      highlightEmperorBands([emp.name]);
+    }
+
+    function highlightEmperorBands(names) {
+      const set = new Set(names);
+      document.querySelectorAll(".emperor-seg").forEach(el => {
+        el.classList.toggle("highlighted", set.has(el.dataset.name));
+      });
+      document.querySelectorAll(".bg-band").forEach(el => {
+        el.classList.toggle("highlighted", set.has(el.dataset.name));
+      });
+    }
+
+    function renderChart() {
+      const [minY, maxY] = ZOOM_RANGES[state.zoom];
+
+      emperorHeader.innerHTML = "";
+      bgGridLayer.innerHTML = "";
+
+      EMPERORS.forEach((emp, idx) => {
+        const s = Math.max(emp.start, minY);
+        const e = Math.min(emp.end, maxY);
+        if (e <= s) return;
+
+        const left = pct(s, minY, maxY);
+        const width = pct(e, minY, maxY) - left;
+
+        const seg = document.createElement("div");
+        seg.className = `emperor-seg ${idx % 2 === 0 ? "even" : "odd"} ${emp.name.includes("武周") ? "wuzhou" : ""} ${emp.name.includes("五代") ? "five-dynasties" : ""}`;
+        seg.style.left = `${left}%`;
+        seg.style.width = `${width}%`;
+        seg.dataset.name = emp.name;
+        seg.title = `${emp.name} (${Math.floor(emp.start)}–${Math.floor(emp.end)}) · ${emp.era}`;
+
+        if (width > 2.2) {
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "emperor-seg-name";
+          nameSpan.textContent = width > 9.2 ? emp.name.replace(/\(.*\)/, "") : emp.shortName;
+          seg.appendChild(nameSpan);
+
+          if (width > 5.8) {
+            const yrSpan = document.createElement("span");
+            yrSpan.className = "emperor-seg-year";
+            yrSpan.textContent = `${Math.floor(emp.start)}–${Math.floor(emp.end)}`;
+            seg.appendChild(yrSpan);
+          }
+        }
+
+        seg.addEventListener("mouseenter", () => updateInspectorEmperor(emp));
+        seg.addEventListener("click", () => updateInspectorEmperor(emp));
+        emperorHeader.appendChild(seg);
+
+        const band = document.createElement("div");
+        band.className = `bg-band ${idx % 2 === 1 ? "alt" : ""}`;
+        band.style.left = `${left}%`;
+        band.style.width = `${width}%`;
+        band.dataset.name = emp.name;
+        bgGridLayer.appendChild(band);
+      });
+
+      // 关键分界线：755安史之乱 & 907唐朝灭亡
+      [
+        { year: 755, label: "755 安史之乱" },
+        { year: 907, label: "907 唐亡" }
+      ].forEach(m => {
+        if (m.year >= minY && m.year <= maxY) {
+          const line = document.createElement("div");
+          line.className = "milestone-line";
+          line.style.left = `${pct(m.year, minY, maxY)}%`;
+          const tag = document.createElement("span");
+          tag.className = "milestone-tag";
+          tag.textContent = m.label;
+          line.appendChild(tag);
+          bgGridLayer.appendChild(line);
+        }
+      });
+
+      // 底部年份刻度
+      yearAxis.innerHTML = "";
+      const step = (maxY - minY) <= 90 ? 10 : 50;
+      const firstTick = Math.ceil(minY / step) * step;
+      for (let y = firstTick; y <= maxY; y += step) {
+        const tick = document.createElement("span");
+        tick.className = "year-tick";
+        tick.style.left = `${pct(y, minY, maxY)}%`;
+        tick.textContent = `${y}年`;
+        yearAxis.appendChild(tick);
+      }
+
+      // 过滤并绘制人物胶囊条
+      const q = state.query.trim().toLowerCase();
+      const filtered = FIGURES.filter(f => {
+        if (state.zoom !== "all") {
+          const overlapsRange = Math.max(f.birth, minY) < Math.min(f.death, maxY);
+          if (!overlapsRange) return false;
+        }
+        if (state.category === "survivor") {
+          if (f.death <= 907) return false;
+        } else if (state.category !== "all") {
+          if (f.category !== state.category) return false;
+        }
+        if (q) {
+          const hay = `${f.name} ${f.title} ${f.masterpiece} ${f.stage}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      figureRows.innerHTML = "";
+      if (!filtered.length) {
+        figureRows.innerHTML = `<div class="empty-state">当前筛选条件下暂无匹配人物</div>`;
+        return;
+      }
+
+      filtered.forEach(fig => {
+        const row = document.createElement("div");
+        row.className = `figure-row ${fig.name === state.selectedFigure ? "selected" : ""}`;
+        row.dataset.name = fig.name;
+
+        const label = document.createElement("div");
+        label.className = "figure-label";
+        label.textContent = fig.name;
+        label.title = `${fig.name} (${fig.birth}–${fig.death})`;
+
+        const track = document.createElement("div");
+        track.className = "figure-track";
+
+        const s = Math.max(fig.birth, minY);
+        const e = Math.min(fig.death, maxY);
+        const left = pct(s, minY, maxY);
+        const width = Math.max(pct(e, minY, maxY) - left, 1.4);
+
+        const pill = document.createElement("div");
+        const catClass = fig.category === "诗人" ? "cat-poet" : (fig.category === "帝王将相" ? "cat-statesman" : "cat-scholar");
+        const isSurvivor = fig.death > 907;
+        pill.className = `time-pill ${catClass}`;
+        pill.style.left = `${left}%`;
+        pill.style.width = `${width}%`;
+        pill.title = `${fig.name}（${fig.birth}–${fig.death}）· ${fig.title}`;
+
+        const meta = document.createElement("span");
+        meta.className = "time-meta";
+        meta.style.left = `calc(${left + width}% + 8px)`;
+        meta.textContent = `${fig.birth}–${fig.death}`;
+
+        if (isSurvivor) {
+          const badge = document.createElement("span");
+          badge.className = "survivor-tag";
+          badge.textContent = "遗民";
+          meta.appendChild(badge);
+        }
+
+        row.addEventListener("mouseenter", () => updateInspectorFigure(fig));
+        row.addEventListener("click", () => updateInspectorFigure(fig));
+
+        track.appendChild(pill);
+        track.appendChild(meta);
+        row.appendChild(label);
+        row.appendChild(track);
+        figureRows.appendChild(row);
+      });
+    }
+
+    function renderStages() {
+      stagesGrid.innerHTML = STAGES_SUMMARY.map(s => `
+        <article class="stage-card">
+          <span class="stage-card-time">${s.time}</span>
+          <h3>${s.title}</h3>
+          <p>${s.desc}</p>
+          <ul>${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("#zoomControls .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#zoomControls .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.zoom = btn.dataset.zoom;
+        renderChart();
+      });
+    });
+
+    document.querySelectorAll("#catControls .filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#catControls .filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.category = btn.dataset.cat;
+        renderChart();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.query = e.target.value;
+      renderChart();
+    });
+
+    renderChart();
+    renderStages();
+    const initialFig = FIGURES.find(f => f.name === state.selectedFigure) || FIGURES[0];
+    updateInspectorFigure(initialFig);
+  </script>
+</body>
+</html>
